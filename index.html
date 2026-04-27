@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakshmi Balasubramanian — Biomedical Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --text: #1a1814;
+    --muted: #7a756a;
+    --accent: #3d5a47;
+    --accent-light: #e8ede9;
+    --border: #ddd9d0;
+    --tag-bg: #eff2f0;
+    --tag-text: #3d5a47;
+    --nav-height: 64px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 18px;
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: var(--nav-height);
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 clamp(1.5rem, 6vw, 5rem);
+    z-index: 100;
+  }
+
+  .nav-name {
+    font-size: 15px;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: calc(var(--nav-height) + 4rem) clamp(1.5rem, 8vw, 8rem) 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 12%;
+    right: -4%;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: 18%;
+    right: 2%;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 860px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 1.5rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 2.5rem;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s;
+  }
+
+  .btn-primary:hover { opacity: 0.85; }
+
+  .btn-outline {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 0.75rem 1.75rem;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--text); }
+
+  /* SECTION LAYOUT */
+  section {
+    padding: 6rem clamp(1.5rem, 8vw, 8rem);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 400;
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+  }
+
+  /* PROJECTS */
+  #projects { background: var(--surface); }
+
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .project-card {
+    background: var(--surface);
+    padding: 2rem 2rem 2.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover { background: var(--accent-light); }
+
+  .project-card:hover .project-arrow { transform: translate(3px, -3px); }
+
+  .project-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-image-placeholder {
+    width: 100%;
+    height: 180px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    gap: 0.5rem;
+    transition: border-color 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .project-card:hover .project-image-placeholder { border-color: var(--accent); }
+
+  .project-image-placeholder svg { opacity: 0.35; }
+
+  .project-title {
+    font-size: 1.35rem;
+    font-weight: 400;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+  }
+
+  .project-desc {
+    font-size: 0.95rem;
+    color: var(--muted);
+    flex: 1;
+    margin-bottom: 1.25rem;
+    line-height: 1.65;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    background: var(--tag-bg);
+    color: var(--tag-text);
+    padding: 0.25rem 0.65rem;
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .project-arrow {
+    font-size: 1.1rem;
+    color: var(--accent);
+    transition: transform 0.2s;
+    align-self: flex-end;
+    margin-top: auto;
+    font-style: normal;
+  }
+
+  /* ABOUT */
+  #about { background: var(--bg); }
+
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+    line-height: 1.85;
+    color: var(--text);
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text p:last-child { margin-bottom: 0; }
+
+  .about-aside h3 {
+    font-size: 0.95rem;
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+
+  .skills-list {
+    list-style: none;
+    margin-bottom: 2.5rem;
+  }
+
+  .skills-list li {
+    font-size: 1rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--text);
+  }
+
+  .skills-list li::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .education-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    padding: 1.25rem 1.5rem;
+  }
+
+  .edu-degree {
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 0.25rem;
+  }
+
+  .edu-institution {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: var(--text);
+    color: #f7f5f0;
+  }
+
+  #contact .section-label { color: #9ab5a1; }
+  #contact .section-line { background: #3a3830; }
+
+  #contact h2 { color: #f7f5f0; }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .contact-text {
+    font-size: 1.1rem;
+    color: #9a9488;
+    line-height: 1.8;
+    margin-bottom: 2rem;
+  }
+
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+  .form-group label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #9a9488;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    background: #242219;
+    border: 1px solid #3a3830;
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    font-family: 'EB Garamond', Georgia, serif;
+    font-size: 1rem;
+    color: #f7f5f0;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: #9ab5a1; }
+
+  .form-group textarea { min-height: 120px; }
+
+  .btn-send {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    color: var(--text);
+    background: #f7f5f0;
+    border: none;
+    padding: 0.875rem 2rem;
+    border-radius: 2px;
+    cursor: pointer;
+    align-self: flex-start;
+    transition: opacity 0.2s;
+    margin-top: 0.5rem;
+  }
+
+  .btn-send:hover { opacity: 0.85; }
+
+  .contact-links { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 2rem; }
+
+  .contact-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: #9ab5a1;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: #f7f5f0; }
+
+  .contact-link::before {
+    content: '→';
+    font-size: 14px;
+  }
+
+  /* FOOTER */
+  footer {
+    background: #14130f;
+    color: #4a4740;
+    padding: 2rem clamp(1.5rem, 8vw, 8rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.06em;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(26,24,20,0.6);
+    backdrop-filter: blur(6px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+
+  .modal {
+    background: var(--surface);
+    border-radius: 2px;
+    max-width: 680px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2.5rem;
+    position: relative;
+    transform: translateY(16px);
+    transition: transform 0.25s;
+  }
+
+  .modal-overlay.open .modal { transform: translateY(0); }
+
+  .modal-close {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--muted);
+    padding: 0.25rem 0.5rem;
+    transition: color 0.2s;
+  }
+
+  .modal-close:hover { color: var(--text); }
+
+  .modal-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.75rem;
+  }
+
+  .modal-title {
+    font-size: 2rem;
+    font-weight: 400;
+    margin-bottom: 1.25rem;
+    line-height: 1.2;
+  }
+
+  .modal-image-zone {
+    width: 100%;
+    height: 220px;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 2px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.75rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    gap: 0.5rem;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .modal-image-zone:hover { border-color: var(--accent); background: var(--accent-light); }
+
+  .modal-image-zone img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .modal-body {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .modal-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .about-grid, .contact-inner {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+
+    .hero { padding-top: calc(var(--nav-height) + 2.5rem); }
+
+    .nav-links { gap: 1.25rem; }
+  }
+
+  @media (max-width: 520px) {
+    .nav-links li:nth-child(2) { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-tag { animation: fadeUp 0.6s ease both; }
+  h1 { animation: fadeUp 0.6s 0.1s ease both; }
+  .hero-sub { animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { animation: fadeUp 0.6s 0.3s ease both; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-name">L. Balasubramanian</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <p class="hero-tag">Masters of Biomedical Engineering</p>
+    <h1>Lakshmi<br><em>Balasubramanian</em></h1>
+    <p class="hero-sub">Designing at the intersection of biology, medicine, and engineering — building devices and systems that improve human health outcomes.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <span class="section-label">Selected Work</span>
+    <div class="section-line"></div>
+  </div>
+
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card" onclick="openModal('p1')">
+      <span class="project-number">01</span>
+      <div class="project-image-placeholder" id="img-p1-thumb">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 8v4M12 16h.01"/></svg>
+        <span>Image coming soon</span>
+      </div>
+      <h3 class="project-title">Dynamic Lung Phantom for Medical Imaging</h3>
+      <p class="project-desc">A motion-capable lung phantom that replicates respiratory mechanics for validating imaging protocols in CT and MRI environments.</p>
+      <div class="project-tags">
+        <span class="tag">Medical Imaging</span>
+        <span class="tag">CAD</span>
+        <span class="tag">Biomechanics</span>
+      </div>
+      <em class="project-arrow">↗</em>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card" onclick="openModal('p2')">
+      <span class="project-number">02</span>
+      <div class="project-image-placeholder" id="img-p2-thumb">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        <span>Image coming soon</span>
+      </div>
+      <h3 class="project-title">Analog ECG Circuit</h3>
+      <p class="project-desc">A fully analog electrocardiogram circuit designed from discrete components to capture, filter, and amplify cardiac bioelectric signals.</p>
+      <div class="project-tags">
+        <span class="tag">Analog Electronics</span>
+        <span class="tag">Signal Processing</span>
+        <span class="tag">PCB Design</span>
+      </div>
+      <em class="project-arrow">↗</em>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card" onclick="openModal('p3')">
+      <span class="project-number">03</span>
+      <div class="project-image-placeholder" id="img-p3-thumb">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M18 11V6l-2-2H8L6 6v12l2 2h4"/><circle cx="17" cy="17" r="4"/><path d="M17 15v2l1 1"/></svg>
+        <span>Image coming soon</span>
+      </div>
+      <h3 class="project-title">PressEase — Pressure Sensor Glove</h3>
+      <p class="project-desc">A wearable assistive glove with embedded pressure sensing arrays, designed to aid rehabilitation and monitor grip force in real time.</p>
+      <div class="project-tags">
+        <span class="tag">Wearables</span>
+        <span class="tag">Sensors</span>
+        <span class="tag">Rehabilitation</span>
+      </div>
+      <em class="project-arrow">↗</em>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="project-card" onclick="openModal('p4')">
+      <span class="project-number">04</span>
+      <div class="project-image-placeholder" id="img-p4-thumb">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+        <span>Image coming soon</span>
+      </div>
+      <h3 class="project-title">Electrifying a Construction Site — Westgate Tunnel</h3>
+      <p class="project-desc">Electrical infrastructure design and planning for the Westgate Tunnel Project, covering power distribution, safety systems, and compliance for an active construction environment.</p>
+      <div class="project-tags">
+        <span class="tag">Electrical Systems</span>
+        <span class="tag">Infrastructure</span>
+        <span class="tag">Safety</span>
+      </div>
+      <em class="project-arrow">↗</em>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <span class="section-label">About</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a biomedical engineering graduate with a passion for building devices that bridge the gap between clinical need and technical solution. My work spans from analog circuit design to mechanical prototyping and embedded sensing systems.</p>
+      <p>I thrive in interdisciplinary environments — comfortable working from a circuit schematic one day and a CAD model the next. I care deeply about design that is not just functional, but genuinely usable by the people it serves.</p>
+      <p>Currently open to graduate engineering roles in medical device development, clinical engineering, or biomedical research and instrumentation.</p>
+    </div>
+    <div class="about-aside">
+      <h3>Technical Skills</h3>
+      <ul class="skills-list">
+        <li>Analog & digital circuit design</li>
+        <li>CAD — SolidWorks, Fusion 360</li>
+        <li>Signal processing & bioelectronics</li>
+        <li>PCB layout & prototyping</li>
+        <li>MATLAB & Python</li>
+        <li>Medical imaging fundamentals</li>
+        <li>Wearable & embedded systems</li>
+      </ul>
+      <div class="education-card">
+        <p class="edu-degree">Master of Biomedical Engineering</p>
+        <p class="edu-institution">University — Melbourne, Australia</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <span class="section-label">Contact</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-inner">
+    <div>
+      <h2>Let's Connect</h2>
+      <p class="contact-text">Interested in collaborating, hiring, or just talking engineering? I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a href="mailto:lakshmi@example.com" class="contact-link">lakshmi@example.com</a>
+        <a href="https://linkedin.com/in/yourprofile" class="contact-link" target="_blank">LinkedIn Profile</a>
+        <a href="https://github.com/yourusername" class="contact-link" target="_blank">GitHub</a>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your name" required>
+      </div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="What would you like to discuss?" required></textarea>
+      </div>
+      <button type="submit" class="btn-send" id="submit-btn">Send Message</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 Lakshmi Balasubramanian</span>
+  <span>Biomedical Engineering</span>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <button class="modal-close" onclick="closeModal()">✕ Close</button>
+    <p class="modal-number" id="modal-number"></p>
+    <h2 class="modal-title" id="modal-title"></h2>
+    <div class="modal-image-zone" id="modal-image-zone" onclick="triggerUpload()">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      <span>Click to add a project image</span>
+    </div>
+    <input type="file" id="file-input" accept="image/*" style="display:none" onchange="loadImage(event)">
+    <p class="modal-body" id="modal-body"></p>
+    <div class="modal-tags" id="modal-tags"></div>
+  </div>
+</div>
+
+<script>
+const projects = {
+  p1: {
+    number: '01 / 04',
+    title: 'Dynamic Lung Phantom for Medical Imaging',
+    body: 'This project involved the design and fabrication of a dynamic lung phantom capable of simulating breathing motion. The phantom was developed to provide a realistic, repeatable test object for validating CT and MRI imaging protocols — particularly for motion-sensitive acquisitions like 4D CT for radiotherapy planning.\n\nThe mechanical system replicates the expansion and contraction of lung tissue across a physiological breathing cycle, with adjustable rate and amplitude. Materials were selected for tissue-equivalent radiological properties.',
+    tags: ['Medical Imaging', 'CAD / SolidWorks', 'Biomechanics', '4D CT', 'Fabrication']
+  },
+  p2: {
+    number: '02 / 04',
+    title: 'Analog ECG Circuit',
+    body: 'A discrete analog ECG front-end built from op-amps, instrumentation amplifiers, and passive filters. The circuit captures the microvolt-level biopotential signals from skin electrodes, applies high-gain differential amplification, and removes baseline wander and mains interference through active filtering.\n\nThe design achieves a CMRR of >90 dB and bandwidth matched to the diagnostic ECG range (0.05–150 Hz). The circuit was prototyped on a custom PCB and verified against clinical reference signals.',
+    tags: ['Analog Electronics', 'Signal Processing', 'Instrumentation Amp', 'PCB Design', 'Bioelectronics']
+  },
+  p3: {
+    number: '03 / 04',
+    title: 'PressEase — Pressure Sensor Activated Glove',
+    body: 'PressEase is a wearable assistive device designed for rehabilitation patients recovering from hand injuries or neurological conditions. An array of flexible pressure sensors embedded in the glove measures grip force distribution across the palm and fingers in real time.\n\nSensor data is processed by an onboard microcontroller and transmitted wirelessly for clinician monitoring and feedback. The system was designed with usability at its core — lightweight, washable, and intuitive for both patient and therapist.',
+    tags: ['Wearables', 'Pressure Sensing', 'Rehabilitation', 'Embedded Systems', 'Wireless Data']
+  },
+  p4: {
+    number: '04 / 04',
+    title: 'Electrifying a Construction Site — Westgate Tunnel Project',
+    body: 'This project covered the electrical infrastructure planning for the Westgate Tunnel Project in Melbourne — one of Australia\'s largest road infrastructure developments. The scope included power distribution network design, temporary site power, lighting systems, and safety-critical electrical compliance across a large active construction environment.\n\nWork involved load calculations, switchboard layout, cable selection, and coordination with AS/NZS standards for construction site electrical safety.',
+    tags: ['Electrical Engineering', 'Power Distribution', 'Infrastructure', 'AS/NZS Standards', 'Construction']
+  }
+};
+
+let currentProject = null;
+const imageStore = {};
+
+function openModal(id) {
+  currentProject = id;
+  const p = projects[id];
+  document.getElementById('modal-number').textContent = p.number;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-body').textContent = p.body;
+
+  const tagsEl = document.getElementById('modal-tags');
+  tagsEl.innerHTML = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
+
+  const zone = document.getElementById('modal-image-zone');
+  if (imageStore[id]) {
+    zone.innerHTML = `<img src="${imageStore[id]}" alt="${p.title}">`;
+  } else {
+    zone.innerHTML = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg><span>Click to add a project image</span>`;
+  }
+
+  document.getElementById('modal-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function triggerUpload() {
+  document.getElementById('file-input').click();
+}
+
+function loadImage(event) {
+  const file = event.target.files[0];
+  if (!file || !currentProject) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const src = e.target.result;
+    imageStore[currentProject] = src;
+    const zone = document.getElementById('modal-image-zone');
+    zone.innerHTML = `<img src="${src}" alt="Project image" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">`;
+
+    const thumb = document.getElementById(`img-${currentProject}-thumb`);
+    if (thumb) {
+      thumb.innerHTML = `<img src="${src}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:2px;">`;
+    }
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function handleSubmit(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.textContent = 'Message Sent ✓';
+  btn.style.background = '#9ab5a1';
+  btn.disabled = true;
+  setTimeout(() => {
+    btn.textContent = 'Send Message';
+    btn.style.background = '#f7f5f0';
+    btn.disabled = false;
+    e.target.reset();
+  }, 3000);
+}
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
